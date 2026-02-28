@@ -8,7 +8,10 @@ function buildUrl(): string {
     return process.env.TURSO_DATABASE_URL;
   }
   // Development: use local SQLite file
-  const dataDir = path.join(process.cwd(), "data");
+  // On Vercel the project root is read-only — use /tmp instead
+  const dataDir = process.env.VERCEL
+    ? "/tmp"
+    : path.join(process.cwd(), "data");
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
